@@ -12,6 +12,11 @@ require_once "./app/components/footer.php";
             <li>
                 <a href="./pokemons.php">Liste des pokemons</a>
             </li>
+
+
+               <li>
+                <a href="./signup.php">Inscription</a>
+            </li>
         </ul>
     </main>
 <?php makeFooter(); ?>
