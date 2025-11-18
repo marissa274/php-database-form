@@ -27,5 +27,5 @@ create table users (
     email text not null,
     firstname text not null,
     lastname text not null,
-    age integer 
+    age integer
 );
