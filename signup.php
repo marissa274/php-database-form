@@ -10,10 +10,10 @@ require_once "./app/components/doctype.php";
 <?php  makeHeader();  ?>
 <main class="container mt-5">
     <h1 class= "text-center mb-4"> Inscription</h1>
-    <form method= "post" action="" class="row">
+    <form method= "post" action="<?= $_SERVER ["PHP_SELF"]?>" class="row">
     
            <div class=" mb-3 col-md-6 col-lg-3"> 
-             <label for="lastname" class="form-label "> Email:
+             <label for="firstname" class="form-label "> Nom:
                     <input type="text"
                             name="firstname" 
                             id="firstname"
@@ -23,22 +23,22 @@ require_once "./app/components/doctype.php";
          </div> 
        
         <div class=" mb-3 col-md-6 col-lg-3"> 
-             <label for="firstname" class="form-label col-12"> Email:
-                    <input type="firstname"
-                            name="firstname" 
-                            id="firstname"
+             <label for="lastname" class="form-label"> Prénom:
+                    <input type="text"
+                            name="lastname" 
+                            id="lastname"
                             class="form-control"
                             placeholder="bob">
               </label>
          </div>
 
            <div class=" mb-3 col-md-6 col-lg-3"> 
-             <label for="emai" class="form-label col-12"> Email:
-                    <input type="text"
-                            name="firstname" 
-                            id="firstname"
+             <label for="emai" class="form-label"> Adresse email:
+                    <input type="email"
+                            name="email" 
+                            id="email"
                             class="form-control"
-                            placeholder="bob">
+                            placeholder="bob@gmail.com">
               </label>
          </div>
 
