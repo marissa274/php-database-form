@@ -34,22 +34,7 @@ if(isset($_POST["submit"])) {
 
     print_r($errors);
   
-    // require_once "./app/database/connect.php";
-
-    // $stmt = $pdo->prepare("
-    //     insert into users (email, firstname, lastname, age)
-    //     values (:email, :firstname, :lastname, :age)
-    // ");
-
-    // $stmt->bindValue(":email", $email, PDO::PARAM_STR);
-    // $stmt->bindValue(":firstname", $firstname, PDO::PARAM_STR);
-    // $stmt->bindValue(":lastname", $lastname, PDO::PARAM_STR);
-    // $stmt->bindValue(":age", $age, PDO::PARAM_INT);
-
-    // $stmt->execute();
-
-    // header("Location: ./index.php");
-    // exit;
+;
 }
 ?>
 
@@ -66,6 +51,7 @@ if(isset($_POST["submit"])) {
                             name="firstname" 
                             id="firstname"
                             class="form-control"
+                            value="<?= $firstname ?>"
                             placeholder="doe">
               </label>
          </div> 
@@ -76,6 +62,7 @@ if(isset($_POST["submit"])) {
                             name="lastname" 
                             id="lastname"
                             class="form-control"
+                            value="<?= $lastname ?>"
                             placeholder="bob">
               </label>
          </div>
@@ -86,6 +73,7 @@ if(isset($_POST["submit"])) {
                             name="email" 
                             id="email"
                             class="form-control"
+                            value="<?= $email ?>"
                             placeholder="bob@gmail.com">
               </label>
          </div>
@@ -96,6 +84,7 @@ if(isset($_POST["submit"])) {
                             name="age" 
                             id="age"
                             class="form-control"
+                            value="<?= $age ?>"
                             placeholder="22">
               </label>
          </div>
