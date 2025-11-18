@@ -3,6 +3,7 @@
 require_once "./app/components/header.php";
 require_once "./app/components/footer.php";
 require_once "./app/components/doctype.php";
+require_once "./app/components/input.php";
 
 
 $errors = [];
@@ -32,7 +33,7 @@ if(isset($_POST["submit"])) {
         $errors["age"] = "vous devez etre majeure pour collectioner des pokemons.";
     }
 
-    print_r($errors);
+    
   
 ;
 }
@@ -46,48 +47,52 @@ if(isset($_POST["submit"])) {
     <form method= "post" action="<?= $_SERVER ["PHP_SELF"]?>" class="row" novalidate>
     
            <div class=" mb-3 col-md-6 col-lg-3"> 
-             <label for="firstname" class="form-label "> Nom:
-                    <input type="text"
-                            name="firstname" 
-                            id="firstname"
-                            class="form-control"
-                            value="<?= $firstname ?>"
-                            placeholder="doe">
-              </label>
+                <?php makeInput([
+                    "label" => " Prenom:",
+                    "name" => "firstname",
+                    "type" => "text",
+                    "value" => $firstname,
+                    "placeholder" => "bob",
+                    "error" => $errors["firstname"] ?? ""
+                ]); ?>
+
          </div> 
        
+      <div class=" mb-3 col-md-6 col-lg-3"> 
+                <?php makeInput([
+                    "label" => " Nom:",
+                    "name" => "lastname",
+                    "type" => "text",
+                    "value" => $lastname,
+                    "placeholder" => "dupond",
+                    "error" => $errors["lastname"] ?? ""
+                ]); ?>
+
+         </div> 
+
         <div class=" mb-3 col-md-6 col-lg-3"> 
-             <label for="lastname" class="form-label"> Prénom:
-                    <input type="text"
-                            name="lastname" 
-                            id="lastname"
-                            class="form-control"
-                            value="<?= $lastname ?>"
-                            placeholder="bob">
-              </label>
-         </div>
+                <?php makeInput([
+                    "label" => " Email:",
+                    "name" => "email",
+                    "type" => "email",
+                    "value" => $email,
+                    "placeholder" => " @EMAIL.COM",
+                    "error" => $errors["email"] ?? ""
+                ]); ?>
 
-           <div class=" mb-3 col-md-6 col-lg-3"> 
-             <label for="emai" class="form-label"> Adresse email:
-                    <input type="email"
-                            name="email" 
-                            id="email"
-                            class="form-control"
-                            value="<?= $email ?>"
-                            placeholder="bob@gmail.com">
-              </label>
-         </div>
+         </div> 
 
-           <div class=" mb-3 col-md-6 col-lg-3"> 
-             <label for="age" class="form-label "> Age:
-                    <input type="number"
-                            name="age" 
-                            id="age"
-                            class="form-control"
-                            value="<?= $age ?>"
-                            placeholder="22">
-              </label>
-         </div>
+        <div class=" mb-3 col-md-6 col-lg-3"> 
+                <?php makeInput([
+                    "label" => " Age:",
+                    "name" => "age",
+                    "type" => "number",
+                    "value" => $age,
+                    "placeholder" => "18",
+                    "error" => $errors["age"] ?? ""
+                ]); ?>
+
+         </div> 
 
          <div class=" mb-3 col-md-6r">
             <button class="btn btn-primary" name="submit"> Soumettre </button>
