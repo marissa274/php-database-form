@@ -1,41 +1,58 @@
 <?php
 
+require_once "./app/db/database.php";
+require_once "./app/utils/redirect.php";
+require_once "./app/components/doctype.php";
 require_once "./app/components/header.php";
 require_once "./app/components/footer.php";
-require_once "./app/components/doctype.php";
 require_once "./app/components/input.php";
+
 
 
 $errors = [];
 
-   $email = $_POST["email"] ?? "";
-    $firstname = $_POST["firstname"] ?? "";
-    $lastname = $_POST["lastname"] ?? "";
-    $age = $_POST["age"] ?? "";
+   $email = $_POST['email'] ?? "";
+    $firstname = $_POST['firstname'] ?? "";
+    $lastname = $_POST['lastname'] ?? "";
+    $age = $_POST['age'] ?? "";
 
-if(isset($_POST["submit"])) {
+if(isset($_POST['submit'])) {
    if (empty($firstname)) {
-        $errors["firstname"] = "un prenom doit etre fournis.";
+        $errors['firstname'] = "un prenom doit etre fournis.";
     }
     if (empty($lastname)) {
-        $errors["lastname"] = "un nom doit etre fournis.";
+        $errors['lastname'] = "un nom doit etre fournis.";
     }
     if (empty($email)) {
-        $errors["email"] = "une adresse email doit etre fournis.";
+        $errors['email'] = "une adresse email doit etre fournis.";
     }elseif (!str_contains($email, "@")) {
-        $errors["email"] = "l'adresse email doit containir un arobas.";
+        $errors['email'] = "l'adresse email doit containir un arobas.";
     }
 
 
     if (empty($age)) {
-        $errors["age"] = "l'age doit etre un nombre.";
+        $errors['age'] = "l'age doit etre un nombre.";
     }elseif ($age < 18) {
-        $errors["age"] = "vous devez etre majeure pour collectioner des pokemons.";
+        $errors['age'] = "vous devez etre majeure pour collectioner des pokemons.";
+    }
+
+    if(empty($errors)) {
+        $db = db_connect();
+
+        $sql = "INSERT INTO users (firstname, lastname, email, age) 
+                VALUES ('$firstname', '$lastname', '$email', $age);";
+        db_query($db, $sql);
+
+        redirect("/pokemons.php");
+        exit();
+       
+
+
     }
 
     
   
-;
+
 }
 ?>
 
